@@ -54,6 +54,9 @@ CoverageJSON, een andere schrijfwijze voorschrijft.
 Een aantal eigenschappen in DD API V4 een krijgt andere naam.
 De naamswijzigingen zijn beschreven in het bestand `/definitions/v3-to-v4.csv`, los van deze specificatie.
 
+Vocab is aangepast, omdat het zoeken daarnaar onhandig is: alles zit in `result`.
+De vocabulary wordt nu ondergebracht naar `parameter/characteristic`. `namespace` wordt gebruikt om aan te geven wat het domein van de categorie is, bijvoorbeeld 'Aquo'.
+
 ## Toevoegingen
 
 `result/measure` wordt uitgebreid met twee optionele eigenschappen:
@@ -75,7 +78,7 @@ Identities/identiteiten:
 
 Classifications/classificaties:
 
-`foi/classifications/kwrWaterType` (Kader Richtlijn Water)
+`foi/classifications/krwWaterType` (Kader Richtlijn Water)
 `foi/classifications/krwMonitoringType` (Kader Richtlijn Water)
 `foi/classifications/krwStatus` (Kader Richtlijn Water)
 `foi/classifications/stowa` (Stichting Toegepast Onderzoek Waterbeheer)

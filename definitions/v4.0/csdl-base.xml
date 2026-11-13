@@ -55,25 +55,25 @@
                 <Property Name="description" Type="Edm.String" Nullable="false" />
                 <Property Name="geometry" Type="Edm.Geometry" />
                 <Property Name="networks" Type="Collection(Edm.String)"/>
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep FoI -->
+                <!-- {SemanticPropertyBag("foi")} -->
             </ComplexType>
             <ComplexType Name="ParameterContainer">
                 <Property Name="compartment" Type="Edm.String"/>
                 <Property Name="organisation" Type="Edm.String"/>
                 <Property Name="organisationNamespace" Type="Edm.String"/>
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep Parameter -->
+                <!-- {SemanticPropertyBag("parameter")} -->
             </ComplexType>
             <ComplexType Name="ParameterDetailsContainer">
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep ParameterDetails -->
+                <!-- {SemanticPropertyBag("parameterDetails")} -->
             </ComplexType>
             <ComplexType Name="MetadataContainer">
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep Metadata -->
+                <!-- {SemanticPropertyBag("metadata")} -->
             </ComplexType>
             <ComplexType Name="FoiIdentityContainer">
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep FoIIdentity -->
+                <!-- {SemanticPropertyBag("foiIdentitiesForFoi")} -->
             </ComplexType>
             <ComplexType Name="FoiClassificationContainer">
-                <!-- Uitbreiden met eigen selectie van eigenschappen uit Semantics.csv groep FoIClassification -->
+                <!-- {SemanticPropertyBag("foiClassificationsForFoi")} -->
             </ComplexType>
             <ComplexType Name="Result">
                 <Property Name="id" Type="Edm.String" Nullable="false"/>

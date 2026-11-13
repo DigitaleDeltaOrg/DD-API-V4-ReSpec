@@ -22,6 +22,7 @@ Dit beschrijft de JSON-representatie van een observatie.
 Het formaat dat DD API V4 gebruikt is een **technisch uitwisselingsformaat** in JSON encoding, met JSON Schema als normatieve specificatie. 
 Dit betreft niveau 4 (fysiek/technisch datamodel) volgens het MIM-lagenmodel, wat expliciet buiten de scope van MIM valt. 
 MIM is bedoeld voor conceptuele en logische informatiemodellen (niveau 1-3), niet voor REST API-berichtformaten.
+Alle datum- en tijdgerelateerde eigenschappen zijn in ISO 8601 formaat, met datum, tijd en tijdzone.
 
 Vet is verplicht.
 
@@ -85,6 +86,7 @@ in de data in het parameter-endpoint.
 
 De keys moeten altijd conform de specifieke semantiek (semantics.csv) zijn en beginnen met `parameter/`.
 
+
 ## Metadata
 
 Metadata bevat alle extra informatie over de observatie, die niet gestandaardiseerd is, zoals ordernummer van een opdracht.
@@ -113,8 +115,8 @@ grootheid (en alfanumerieke waarde), zijn dat in [[OM&S]] verschillende soorten 
 
 ##### Wanneer het een Aquo `Typering` betreft
 
-Gebruik type [Category](#category). De `namespace` (woordenlijst) daarin wordt dan gelijk aan de code van de typering 
-en `code` (woord) wordt gelijk aan de alfanumerieke waarde die binnen die typering gebruikt kan worden.
+  `parameter/category` bevat de *naam*  van de woordenlijst. De regel wordt dan dat óf `parameter/quantity` óf `parameter/category` aanwezig moet zijn. 
+Gebruik type [Category](#category). De `code` (woord) wordt gelijk aan de alfanumerieke waarde die binnen die typering gebruikt kan worden.
 
 ##### Wanneer het een Aquo `Grootheid` betreft
 
@@ -138,7 +140,7 @@ Onderwerp/waarde combinatie (classificatie).
 
 | Eigenschap    | Type       | Omschrijving                      |
 |---------------|------------|-----------------------------------|
-| **namespace** | Edm.String | Domeintabel.                      |
+| **nameSpace**      | Edm.String | Geeft aan binnen welk domein de parameter/characteristic valt. |
 | **code**      | Edm.String | Domeinwaarde binnen de namespace. |
 
 ## CoverageJSON

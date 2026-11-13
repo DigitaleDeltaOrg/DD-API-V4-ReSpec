@@ -23,3 +23,5 @@ Parameter/KrwCode,foi/classifications/krwWaterType
 Parameter/StowaCode,foi/classifications/stowa
 Parameter/EcotopeSystem,foi/classifications/ecotope
 Result/ResultId,result/id
+Result/Vocab/Vocabulary,parameter/category
+Result/Vocab/Verb,result/category/code

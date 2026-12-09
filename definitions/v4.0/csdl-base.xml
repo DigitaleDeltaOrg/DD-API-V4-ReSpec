@@ -1,4 +1,4 @@
-<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.01">
     <edmx:DataServices>
         <Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="DigitaleDeltaModels">
             <EntityType Name="Parameter">
@@ -140,11 +140,12 @@
             </ComplexType>
             <ComplexType Name="CoverageParameterDefinition">
                 <Property Name="type" Type="Edm.String"/>
-                <Property Name="units" Type="Edm.String"/>
+                <Property Name="unit" Type="DigitaleDeltaModels.CoverageUnit"/>
                 <Property Name="observedProperty" Type="Edm.String"/>
                 <Property Name="description" Type="Edm.String"/>
                 <Property Name="flags" Type="Edm.String"/>
             </ComplexType>
+            <ComplexType Name="CoverageUnit" OpenType="true"/>
             <!-- Ranges container: open to allow parameter-specific range objects -->
             <ComplexType Name="CoverageRangeContainer" OpenType="true">
                 <!-- Example property; actual range entries appear as dynamic properties -->
@@ -182,7 +183,7 @@
             </Function>
             <EntityContainer Name="Container">
                 <EntitySet Name="parameters" EntityType="DigitaleDeltaModels.Parameter"/>
-                <EntitySet Name="foi" EntityType="DigitaleDeltaModels.Foi"/>
+                <EntitySet Name="foi" EntityType="DigitaleDeltaModels.FoI"/>
                 <EntitySet Name="observations" EntityType="DigitaleDeltaModels.Observation"/>
             </EntityContainer>
         </Schema>

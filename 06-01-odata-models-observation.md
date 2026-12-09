@@ -129,7 +129,7 @@ Gemeten waarde met eenheid.
 
 | Eigenschap  | Type       | Omschrijving                                                |
 |-------------|------------|-------------------------------------------------------------|
-| **unit**    | Edm.String | Eenheid van de observatie. Waar mogelijk, een Aquo eenheid. |
+| **uom**     | Edm.String | Eenheid van de observatie. Waar mogelijk, een Aquo eenheid. |
 | **value**   | Edm.Double | Waarde van de observatie.                                   |
 | namespace   | Edm.String | Bron voor de definitie. Indien leeg, Aquo.                  |
 | limitSymbol | Edm.String | Limietsymbool.                                              |

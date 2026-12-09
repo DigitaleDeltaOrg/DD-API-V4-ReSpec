@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"$id": "https://digitaledeltaorg.github.io/schemas/dd-api-v4/manifest.schema.json",
+	"$id": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/v4.0/manifest-schema.json",
 	"title": "DD API V4 Manifest",
 	"description": "Machineleesbaar discovery-document voor een DD API V4 implementatie.",
 	"type": "object",
@@ -16,7 +16,7 @@
 		"apiVersion": {
 			"type": "string",
 			"description": "Versie van de DD API die door deze implementatie wordt aangeboden.",
-			"const": "4.0"
+			"const": "4.0.0"
 		},
 		"title": {
 			"type": "string",
@@ -97,6 +97,10 @@
 			"items": {
 				"$ref": "#/$defs/dataset"
 			}
+		},
+		"$schema": {
+			"const": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/v4.0/manifest-schema.json",
+			"description": "URL van dit manifest-schema."
 		}
 	},
 	"$defs": {
@@ -257,9 +261,24 @@
 					"description": "Actualisatiefrequentie, bijvoorbeeld continuous, daily, weekly, monthly of irregular."
 				},
 				"semantics": {
-					"type": "string",
-					"format": "uri",
-					"description": "URI van de semantische definitie-set (in json) die voor deze data-aanbieding geldt."
+					"type": "array",
+					"description": "Aanvraagbare versiegebonden definitie-sets met precies één standaardset.",
+					"minItems": 1,
+					"items": {
+						"$ref": "#/$defs/definitionSet"
+					},
+					"contains": {
+						"required": [
+							"default"
+						],
+						"properties": {
+							"default": {
+								"const": true
+							}
+						}
+					},
+					"minContains": 1,
+					"maxContains": 1
 				},
 				"capabilities": {
 					"type": "array",
@@ -285,12 +304,11 @@
 					"items": {
 						"type": "string",
 						"enum": [
-							"Values",
-							"Series",
-							"Grids",
-							"Expectations",
-							"Ensembles",
-							"Collections"
+							"measure",
+							"truth",
+							"count",
+							"category",
+							"coverage"
 						]
 					},
 					"uniqueItems": true
@@ -409,6 +427,49 @@
 				},
 				"format": {
 					"type": "string"
+				}
+			}
+		},
+		"definitionSet": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": [
+				"url"
+			],
+			"anyOf": [
+				{
+					"required": [
+						"csdlUrl"
+					]
+				},
+				{
+					"required": [
+						"openApiUrl"
+					]
+				}
+			],
+			"properties": {
+				"url": {
+					"type": "string",
+					"format": "uri",
+					"pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+					"description": "Versiegebonden URL van de definitie-set, zoals gebruikt in de semantiekheaders."
+				},
+				"default": {
+					"type": "boolean",
+					"description": "Geeft aan dat de server deze set standaard gebruikt."
+				},
+				"csdlUrl": {
+					"type": "string",
+					"format": "uri",
+					"pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+					"description": "URL van de CSDL voor deze set."
+				},
+				"openApiUrl": {
+					"type": "string",
+					"format": "uri",
+					"pattern": "^[Hh][Tt][Tt][Pp][Ss]?://",
+					"description": "URL van de OpenAPI-beschrijving voor deze set."
 				}
 			}
 		}

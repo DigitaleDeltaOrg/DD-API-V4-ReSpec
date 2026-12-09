@@ -105,15 +105,19 @@ De initiële profielen zijn:
 - `WaterQuantity`: observaties voor waterkwantiteit
 - `All`: geldt voor alle profielen
 
+Meerdere profielen kunnen worden aangegeven door een komma te gebruiken als scheidingsteken. Bijvoorbeeld: `DD-V4-Profile: Observations,TimeSeries`.
+
 ## Headers
 
-V4-implementaties kunnen de volgende headers meesturen:
+### Requestheader DD-V4-Request-Semantics (optioneel)
 
-### Header DD-V4-Manifest (verplicht)
+De client kan `DD-V4-Request-Semantics` meesturen om een versiegebonden definitie-set aan te vragen. Als de set voor de resource niet beschikbaar is, retourneert de server `406 Not Acceptable`.
 
-De inhoud van deze header is een link naar de hierboven beschreven manifest.
+### Responseheader DD-V4-Manifest (verplicht)
 
-### Header DD-V4-Semantics (verplicht).
+De server stuurt deze header mee met een link naar het hierboven beschreven manifest.
+
+### Responseheader DD-V4-Semantics (verplicht als een definitie-set is gebruikt)
 
 De inhoud van deze header is een URL naar een folder waarin beschreven staat wat geaccepteerde informatie is voor DD API V4.
 Die folder bevat:
@@ -141,13 +145,6 @@ Een komma-gescheiden lijst met functionaliteiten die de implementatie ondersteun
 Dit beschrijft welke profielen de implementatie ondersteunt. Het is een komma-gescheiden lijst van profielen die de implementatie ondersteunt. 
 De toegestane waarden staan in bestand profiles.csv in de folder waarin beschreven staat wat geaccepteerde informatie is voor DD API V4.
 
-## Taalschakelaar (optioneel)
-
-V4 krijgt een taalschakelaar voor de responses die via de API wordt verkregen. Daarmee kunnen Engelse termen vertaald worden naar Nederlandse.
-Dit is beperkt tot elementen in de gegevensblokken Parameter en Metadata. 
-Ook zal de taalschakelaar de termen daar voor vertalen in de /v4/odata/$metadata en de OAS-definities.
-Zelf vertalen is niet nodig, omdat de vertalingen gebruikt moeten worden die afkomstig zijn van de officiële gegevenslijsten van DD API.
-
 ## Strakkere semantiek
 
 Hiermee wordt ook een beperking uit DD API V3 ondervangen. In V3 is de gebruikte semantiek grotendeels impliciet onderdeel van de CSDL. 
@@ -163,6 +160,13 @@ Samen is dat dan [https://digitaledeltaorg.github.io/definitions/v4/water/202611
 Hiermee kunnen toevoegingen aan de definities plaatsvinden zonder neveneffecten: ook generatoren die gebruik maken van de CSDL kunnen dan zien of de definitie voor die implementatie opnieuw moet worden gegenereerd.
 
 Aan versies in de semantiek mogen alleen toevoegingen worden gemaakt. Wijzigingen of verwijderingen zijn niet toegestaan.
+
+## Taalschakelaar (optioneel)
+
+V4 krijgt een taalschakelaar voor de responses die via de API wordt verkregen. Daarmee kunnen Engelse termen vertaald worden naar Nederlandse.
+Dit is beperkt tot elementen in de gegevensblokken Parameter en Metadata.
+Ook zal de taalschakelaar de termen daar voor vertalen in de /v4/odata/$metadata en de OAS-definities.
+Zelf vertalen is niet nodig, omdat de vertalingen gebruikt moeten worden die afkomstig zijn van de officiële gegevenslijsten van DD API.
 
 ## Functionaliteit
 
@@ -182,6 +186,7 @@ Een systeem kan aangeven welke soorten resultaten het kent voor observations.
 
 Profielen kunnen overlappen. Zo is veel WaterQuality ook voor Ecology relevant.
 Het speciale profiel 'All' geeft aan dat eigenschappen uit de semantiek voor alle profielen gelden.
+Meerdere profielen kunnen worden aangegeven door een komma te gebruiken als scheidingsteken. Bijvoorbeeld: `DD-V4-Profile: Observations,TimeSeries`.
 
 ### Capabilities
 

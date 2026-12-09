@@ -48,7 +48,7 @@ De filtering is beperkter dan bij de OData-endpoints.
 - featureType
 - limit
 
-CRS kan worden opgegeven met de Accept-Crs header.
+De header `Accept-Crs` bepaalt het CRS van `bbox` en van `place` in JSON-FG. Het veld `geometry` gebruikt CRS84.
 Het achterliggende systeem **MOET** een eigen, vaste sorteervolgorde bepalen zodat limit betrouwbaar werkt.
 
 ## Endpoint /v4/geo/measurementobjects/{id}
@@ -92,7 +92,7 @@ kan de extensie `CoverageFunctions` worden geïmplementeerd. Deze wordt beschrev
 
 ## Geografie
 
-Standaard geeft DD API V4 alle responses terug in ETRS89 ([[EPSG]]:4258).
+Het standaard-CRS van DD API V4 is ETRS89 ([[EPSG]]:4258). Bij JSON-FG blijft `geometry` in CRS84 en geldt het gekozen CRS voor `place`. Bij expliciet gevraagde GeoJSON geldt CRS84.
 
 Een ander coördinatenstelsel **kan** worden gevraagd via de Accept-Crs header. 
 De server **MOET** de data dan converteren naar het gevraagde CRS _(indien de server het coördinatenstelsel ondersteunt)_ 

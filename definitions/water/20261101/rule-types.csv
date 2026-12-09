@@ -6,4 +6,5 @@ forbiddenWhen,Property must not be present when condition is true,Eigenschap mag
 requires,If the source property is present then the target property must also be present,Als de broneigenschap aanwezig is moet de doeleigenschap ook aanwezig zijn,false,true
 exactlyOneOf,Exactly one of the target properties must be present,Precies één van de doeleigenschappen moet aanwezig zijn,false,true
 requiredWhenPresent,Property must be present when target property is present,Eigenschap moet aanwezig zijn wanneer de doeleigenschap aanwezig is,false,true
-forbiddenWhenPresent,Property must not be present when target property is present,Eigenschap mag niet aanwezig zijn wanneer de doeleigenschap aanwezig is,false,true
+forbiddenWhenPresent,Property must not be present when target property is present,Eigenschap mag niet aanwezig zijn wanneer de doeleigenschap aanwezig is,true,false
+exactlyOneOfIfPresent,Exactly one of the target properties must be present if supplied,Precies één van de doeleigenschappen moet aanwezig zijn indien gevuld,true,false

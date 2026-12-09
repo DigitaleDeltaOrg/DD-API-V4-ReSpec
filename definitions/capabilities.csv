@@ -1,4 +1,4 @@
 Id,Description,Description_nl
 CoverageFunctions,Aggregation and paging within coverage responses,Aggregatie en paginering in coverage-responses
 PubSub,Publish/subscribe,Publicatie/abonneren
-CRUD,"Insert, Update and Delete","Toevoegen, wijzigen en verwijderen"
+Write,"Write-module (insert, update, retract)","Schrijf-module (toevoegen, wijzigen, terugtrekken)"

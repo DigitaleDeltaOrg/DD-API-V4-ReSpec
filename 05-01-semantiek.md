@@ -15,13 +15,27 @@ Een definitie-set bestaat ten minste uit:
 - `rule-types.csv`: de betekenis van de gebruikte regeltypen
 - `rules.csv`: de concrete regels die binnen de definitie-set gelden
 
-Iedere response **MOET** de header `DD-V4-Semantics` meesturen. De waarde van deze header is een URL naar de definitie-set die voor de response is gebruikt, bijvoorbeeld:
+Als voor een response een definitie-set is gebruikt, **MOET** de server de URL ervan meesturen in `DD-V4-Semantics`. Als geen definitie-set is gebruikt, **MOET** de server deze header weglaten. Een voorbeeld van een definitie-set-URL:
 
 ```http 
 https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101
 ```
 
 Clients, validators en andere tooling kunnen deze header gebruiken om te bepalen welke semantiek, profielen en regels van toepassing zijn op de response.
+
+## Een definitie-set aanvragen
+
+Een client **MAG** met `DD-V4-Request-Semantics` één versiegebonden definitie-set aanvragen. De waarde is de URL van die set, in dezelfde vorm als bij `DD-V4-Semantics`.
+
+De header **MOET** precies één absolute HTTP(S)-URL bevatten. Een lege waarde, een ongeldige URL of meerdere waarden **MOETEN** leiden tot `400 Bad Request` met foutcode `InvalidSemanticsRequest`. De server **MOET** de waarde na verwijdering van omringende HTTP-witruimte letterlijk vergelijken met de gepubliceerde definitie-set-URL’s. Een extra afsluitende slash levert dus een andere waarde op.
+
+Zonder de aanvraagheader **MOET** de server de standaardset van de resource gebruiken. Als de gevraagde set beschikbaar is voor de resource, **MOET** de server die set gebruiken en de URL ervan teruggeven in `DD-V4-Semantics`. Als de set voor de resource niet beschikbaar is, **MOET** de server `406 Not Acceptable` teruggeven.
+
+De server **MOET** de definitie-set selecteren voordat hij semantische eigenschappen in het verzoek valideert of interpreteert. De geselecteerde set en de toepasselijke profielen en regels bepalen welke semantische eigenschappen en datatypes geldig zijn in onder meer `$filter`, `$select` en payloads van ondersteunde schrijfoperaties. Dezelfde set geldt voor de response.
+
+Als de keuze het schema wijzigt, **MOET** de implementatie documenteren waar de bijbehorende CSDL of OpenAPI-beschrijving beschikbaar is. Bij cachebare responses **MOET** de server `DD-V4-Request-Semantics` opnemen in `Vary` als de header de uitkomst kan beïnvloeden, ook als de client de header weglaat.
+
+Een client die bij het eerste verzoek `DD-V4-Request-Semantics` meestuurt en dezelfde definitie-set wil blijven gebruiken, **MOET** die header met dezelfde waarde meesturen bij het volgen van `@odata.nextLink`. Zie [Paginering](#paginering) voor het gedrag bij vervolgverzoeken.
 
 ## De rol van profielen
 

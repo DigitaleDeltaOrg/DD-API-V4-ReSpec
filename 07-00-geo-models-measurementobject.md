@@ -27,8 +27,8 @@ Verplichte eigenschappen zijn vetgedrukt. Eigenschappen binnen `properties` kunn
 | **type**        | string           | Ja           | Moet de waarde `Feature` hebben.                                                                                                                 |
 | conformsTo      | array[string]    | Nee          | Lijst van JSON-FG-conformance classes waaraan de response voldoet. Bij een `FeatureCollection` staat deze eigenschap op collection-niveau.       |
 | **featureType** | string           | Ja           | Type van de feature. De waarde moet voorkomen in de actieve feature type-definitie.                                                              |
-| **geometry**    | GeoJSON Geometry | Ja           | Primaire geometrie van de feature. Wordt teruggegeven in het CRS zoals bepaald door `Accept-Crs` of het standaard-CRS van het endpoint.          |
-| place           | JSON-FG Place    | Nee          | Aanvullende geometrische representatie, bijvoorbeeld oorspronkelijke geometrie of alternatieve representatie.                                    |
+| **geometry**    | GeoJSON Geometry | Ja           | Geometrie in CRS84, met longitude vóór latitude. |
+| place           | JSON-FG Place    | Conditioneel | Geometrie in het effectieve CRS. Verplicht als dat CRS afwijkt van CRS84. |
 | coordRefSys     | string           | Conditioneel | CRS-identifier voor de gebruikte geometrische representatie wanneer dit nodig is volgens JSON-FG of wanneer het gebruikte CRS niet impliciet is. |
 | **properties**  | object           | Ja           | Eigenschappen van het meetobject. De toegestane inhoud wordt bepaald door het vaste model en de actieve semantiekset.                            |
 
@@ -65,16 +65,7 @@ De onderstaande tabel beschrijft de generieke structuur van `properties`. De con
 
 Dit profiel gebruikt JSON-FG als basis, maar stelt `geometry` altijd verplicht om interoperabiliteit met bestaande GIS-systemen en clients die JSON-FG niet of slechts gedeeltelijk ondersteunen te verbeteren.
 
-`geometry` bevat de primaire geometrie van de feature. 
-Wanneer de request-header `Accept-Crs` wordt gebruikt, bepaalt deze header het CRS waarin `geometry` 
-wordt teruggegeven. De server vermeldt het daadwerkelijk gebruikte CRS in de response-header `Content-Crs`.
-
-Wanneer `Accept-Crs` niet wordt gebruikt, geeft de server `geometry` terug in het standaard-CRS van de API, 
-dataset of het endpoint.
-
-De JSON-FG member `place` is optioneel. `place` kan worden gebruikt wanneer een aanvullende geometrische 
-representatie nodig is, bijvoorbeeld als oorspronkelijke geometrie of als alternatieve representatie. 
-Wanneer `place` geen extra informatie toevoegt ten opzichte van `geometry`, wordt aanbevolen `place` weg te laten.
+`geometry` **MOET** in CRS84 staan, met longitude vóór latitude. Voor JSON-FG bepaalt `Accept-Crs` het effectieve CRS. Zonder deze header geldt ETRS89 (`EPSG:4258`). Als het effectieve CRS afwijkt van CRS84, **MOET** `place` de geometrie in dat CRS bevatten, met de asvolgorde van dat CRS. De server vermeldt het CRS van `place` in `coordRefSys` en `Content-Crs`.
 
 Note: hier is gebruik gemaakt van het formaat JSONC (JSON with Comments).
 De commentaarregels mogen niet gebruikt worden in de responses. Dat geldt dus voor regels die beginnen met '//'.
@@ -111,7 +102,7 @@ dan op `FeatureCollection`-niveau.
         "coordinates": [190017.8, 473674.3]
     },
     
-    // Verplicht wanneer Accept-Crs niet CRS84 (WGS84 lon lat) is. De hele dataset gebruikt dit stelsel. Omdat DD API standaard ETRS89 doet, is dit verplicht.
+    // CRS van place. Dit voorbeeld gebruikt RD New.
     "coordRefSys": "https://www.opengis.net/def/crs/EPSG/0/28992",
     
     // Eigenschappen van het domeinobject.

@@ -25,6 +25,7 @@ Verplichte eigenschappen zijn vetgedrukt. De rest is alleen nodig wanneer het on
 | **code**         | Edm.String                                                                | Code van de entiteit (domeinwaarde).                                            |
 | **description**  | Edm.String                                                                | Omschrijving van de entiteit (domeinwaarde).                                    |
 | reference        | Edm.String                                                                | Referentie naar de definitie in het bronsysteem.                                |  
-| details          | [SemanticPropertyBag("parameterDetails")](06-00-semantic-property-bag.md) | Relevante details, optioneel.                                                   |   
+| details          | [SemanticPropertyBag("parameterDetails")](06-00-semantic-property-bag.md) | Relevante details, optioneel.                                                   |
+| files | Collection(Edm.String) | Bestanden (URI-formaat) die geassocieerd kunnen worden met de entiteit, zoals afbeeldingen, documenten, etc. |
 
 `type` moet de naam van de domeintabel zijn, afhankelijk van de taalschakelaar, Engels of Nederlands.  

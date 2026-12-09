@@ -25,4 +25,5 @@ Verplichte eigenschappen zijn vetgedrukt. De rest is alleen nodig wanneer het on
 | **geometry**     | Edm.Geometry                                                                      | Geometrie van het geo-object.               |  
 | identities       | [SemanticPropertyBag("foiIdentitiesForFoi")](06-00-semantic-property-bag.md)      | Identiteiten in andere systemen, optioneel. |   
 | classifications  | [SemanticPropertyBag("foiClassificationsForFoi")](06-00-semantic-property-bag.md) | Classificaties, optioneel.                  |   
-| networks         | Collection(Edm.String)                                                            | Netwerken waar het meetobject bij hoort.    |
+| networks         | Collection(Edm.String)                                                            | Netwerken waar het meetobject aan toe behoort.    |
+| files | Collection(Edm.String) | Bestanden (URI-formaat) die geassocieerd kunnen worden met de entiteit, zoals afbeeldingen, documenten, etc. |

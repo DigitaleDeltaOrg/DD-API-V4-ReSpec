@@ -16,6 +16,10 @@ Het manifest is bedoeld voor clients, catalogi, validatietools en generatoren di
 
 Een template voor het manifest is beschikbaar in deze specificatie onder [`/definitions/v4.0/manifest.json`](/definitions/v4.0/manifest.json).
 
+Het manifest **MOET** voldoen aan het [manifest-schema](/definitions/v4.0/manifest-schema.json). De array `datasets` bevat de data-aanbiedingen. De waarde van `apiVersion` komt overeen met `info.version` in de OpenAPI-beschrijving van de aangeboden API-versie. `openapi` geeft de versie van het OpenAPI-formaat aan en `edmx:Edmx/@Version` de versie van OData CSDL.
+
+Het manifest beschrijft welke data, endpoints en definitie-sets de implementatie aanbiedt. OpenAPI beschrijft het HTTP-contract van die endpoints. CSDL beschrijft het OData-model dat de service via `$metadata` publiceert. De [basisbestanden](/definitions/v4.0/) zijn bedoeld als vertrekpunt voor deze implementatiebeschrijvingen.
+
 De service **MOET** via de `DD-V4-Manifest` header verwijzen naar het manifest:
 
 ```http
@@ -43,6 +47,10 @@ De volgende headers hebben een directe relatie met het manifest:
 ## Relatie met definitie-sets
 
 Een manifest beschrijft welke definitie-set of definitie-sets door een implementatie worden gebruikt.
+
+Elke data-aanbieding waarop semantiek van toepassing is **MOET** in `semantics` alle definitie-sets publiceren die voor die aanbieding kunnen worden aangevraagd. Elke vermelding **MOET** een `url` bevatten met de versiegebonden URL van de definitie-set zelf. Die URL is de waarde voor zowel `DD-V4-Request-Semantics` als `DD-V4-Semantics`. Precies één vermelding per data-aanbieding **MOET** `default: true` hebben. Die set geldt als standaard voor de resources van de aanbieding.
+
+Als de beschikbare sets of de standaard verschillen tussen endpoints, **MOET** het manifest die endpoints onder afzonderlijke data-aanbiedingen beschrijven. Per set **MOET** het manifest met `csdlUrl` en/of `openApiUrl` verwijzen naar de bijbehorende CSDL en OpenAPI-beschrijving, voor zover die voor de aangeboden endpoints van toepassing zijn. Sets die hetzelfde schema gebruiken, **MOGEN** naar dezelfde beschrijving verwijzen.
 Een definitie-set bevat onder andere `semantics.csv`, `profiles.csv`, `rules.csv` en `rule-types.csv`.
 
 Het manifest definieert de semantiek niet zelf opnieuw, maar verwijst naar de gebruikte definitie-set.

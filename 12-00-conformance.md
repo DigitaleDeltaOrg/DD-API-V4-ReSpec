@@ -37,7 +37,7 @@ Een implementatie is DD API V4 Core-conform wanneer ten minste aan de onderstaan
 | OData foi          | De implementatie **MOET** `/v4/odata/foi` aanbieden.                                                     |
 | Geo collectie      | De implementatie **MOET** `/v4/geo/measurementobjects` aanbieden.                                        |
 | Geo item           | De implementatie **MOET** `/v4/geo/measurementobjects/{id}` aanbieden.                                   |
-| Semantiek          | Iedere response **MOET** verwijzen naar de gebruikte definitie-set.                                      |
+| Semantiek          | Een response waarvoor een definitie-set is gebruikt **MOET** naar die set verwijzen.                      |
 | Result types       | De implementatie **MOET** aangeven welke result types worden ondersteund.                                |
 | Profielen          | De implementatie **MOET** aangeven welke profielen worden ondersteund.                                   |
 | Paginering         | Collectie-endpoints **MOETEN** paginering ondersteunen.                                                  |
@@ -87,6 +87,10 @@ Voorbeeld:
 filter=parameter/quantity eq 'WATHTE'&top=1000
 ```
 
+## Aanvraagheader voor semantiek
+
+Een client **MAG** met `DD-V4-Request-Semantics` één versiegebonden definitie-set aanvragen. De server **MOET** de gevraagde set gebruiken als die voor de resource beschikbaar is en de URL ervan teruggeven in `DD-V4-Semantics`. Bij een niet-beschikbare set **MOET** de server `406 Not Acceptable` teruggeven. Zonder de aanvraagheader **MOET** de server de standaardset van de resource gebruiken.
+
 ## Verplichte response headers
 
 Een implementatie **MOET** de relevante DD API V4 headers meesturen zodat clients responses kunnen interpreteren en valideren.
@@ -94,11 +98,11 @@ Een implementatie **MOET** de relevante DD API V4 headers meesturen zodat client
 | Header                |    Verplicht | Scope                        | Voorbeeld                                                                        | Betekenis                                          |
 |-----------------------|-------------:|------------------------------|----------------------------------------------------------------------------------|----------------------------------------------------|
 | `DD-V4-Manifest`      |           Ja | Service / response           | `https://api.example.org/v4/manifest.json`                                       | Verwijst naar het manifest.                        |
-| `DD-V4-Semantics`     |           Ja | Dataset / response           | `https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101` | Verwijst naar de actieve definitie-set.            |
+| `DD-V4-Semantics`     | Conditioneel | Dataset / response           | `https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101` | Verwijst naar de gebruikte definitie-set als een set is gebruikt. |
 | `DD-V4-ResultTypes`   |           Ja | Dataset / response           | `measure,coverage`                                                               | Geeft ondersteunde result types aan.               |
 | `DD-V4-Profiles`      |           Ja | Dataset / response           | `TimeSeries,WaterQuantity`                                                       | Geeft ondersteunde profielen aan.                  |
 | `DD-V4-Capabilities`  |          Nee | Service / dataset / response | `CoverageFunctions,Write`                                                        | Geeft optionele modules of functionaliteiten aan.  |
-| `Content-Crs`         | Conditioneel | Geo-response                 | `EPSG:4258`                                                                      | Geeft het CRS van de geometrie in de response aan. |
+| `Content-Crs`         | Conditioneel | Ruimtelijke response         | `EPSG:4258`                                                                      | Geeft het gebruikte CRS aan. Bij JSON-FG geldt dit voor `place`. |
 | `RateLimit-Limit`     | Conditioneel | Response                     | `1000`                                                                           | Maximum aantal requests in de rate-limitperiode.   |
 | `RateLimit-Remaining` | Conditioneel | Response                     | `998`                                                                            | Resterend aantal requests in de rate-limitperiode. |
 | `RateLimit-Reset`     | Conditioneel | Response                     | `60`                                                                             | Tijd tot reset van de rate limit.                  |
@@ -235,8 +239,10 @@ DD API V4 gebruikt daarnaast de volgende custom functies:
 | Functie                      | Return type   | Betekenis                                                                   |
 |------------------------------|---------------|-----------------------------------------------------------------------------|
 | `distance(wkt='...')`        | `Edm.Double`  | Afstand tot de geometrie van de entiteit.                                   |
-| `intersects(wkt='...')`      | `Edm.Boolean` | Test of de opgegeven WKT-geometrie snijdt met de geometrie van de entiteit. |
+| `intersects(wkt='...')`      | `Edm.Boolean` | DD-functie die test of de opgegeven WKT-geometrie de geometrie van de FoI snijdt. Bij observaties gebruikt de functie de FoI van de observatie. |
 | `has(collectionPath, value)` | `Edm.Boolean` | Test of een collectie een waarde bevat.                                     |
+
+De vereenvoudigde DD-functie `intersects` gebruikt de enige geometrie van de FoI als impliciet argument. De client geeft alleen de WKT-geometrie op. De OData-functie `geo.intersects` valt buiten de DD-subset.
 
 Voorbeelden:
 
@@ -277,6 +283,10 @@ Omdat tellen bij grote datasets kostbaar kan zijn, **MAG** een implementatie het
 
 Collectie-endpoints **MOETEN** paginering ondersteunen.
 
+Voor Geo-collecties gelden de regels voor [Geo-paginering](#geo-paginering).
+
+### OData-paginering
+
 Paginering gebeurt met `$top` en `$skiptoken`.
 
 `$skip` is niet toegestaan.
@@ -288,6 +298,10 @@ Op de laatste pagina **MOET** `@odata.nextLink` ontbreken.
 De waarde van `$skiptoken` is server-gedefinieerd en opaque. Clients **MOGEN NIET** proberen de inhoud van `$skiptoken` te interpreteren, wijzigen of zelf te construeren.
 
 Een implementatie **MOET** een stabiele sorteervolgorde gebruiken zodat paginering geen resultaten overslaat of dubbel teruggeeft.
+
+Wanneer de client `@odata.nextLink` volgt met dezelfde waarde voor `DD-V4-Request-Semantics` als in het eerste verzoek, of de header opnieuw weglaat als die toen ontbrak, **MOET** de server de oorspronkelijke filterbetekenis, sorteervolgorde en definitie-set behouden en vanaf de bijbehorende paginapositie verdergaan. De server **MAG** de benodigde informatie bewaren in de URL, in `$skiptoken` of in server-side toestand waarnaar het token verwijst.
+
+Als de client voor de vervolgpagina een andere beschikbare definitie-set aanvraagt, **MAG** de server het bestaande `$skiptoken` alleen accepteren als de filterbetekenis, sorteervolgorde en paginapositie behouden blijven. Anders **MOET** de server `400 Bad Request` teruggeven. Voor een niet-beschikbare definitie-set geldt `406 Not Acceptable`.
 
 Wanneer een client een `$top` vraagt die groter is dan het server-maximum, **MAG** de server de paginagrootte verlagen tot het server-maximum.
 
@@ -314,7 +328,7 @@ Wanneer GeoJSON expliciet wordt gevraagd, **MOET** de `geometry` in CRS84 worden
 
 Wanneer een client GeoJSON vraagt in combinatie met een niet-CRS84 `Accept-Crs`, **MOET** de server reageren met `400 Bad Request` of `406 Not Acceptable`.
 
-JSON-FG responses **MOGEN** geometrie in een ander CRS dan CRS84 leveren, mits het gebruikte CRS duidelijk wordt aangegeven met `Content-Crs` en, waar van toepassing, `coordRefSys`.
+Voor JSON-FG **MOET** `geometry` in CRS84 worden geleverd met longitude vóór latitude. Als het effectieve CRS afwijkt van CRS84, **MOET** de server de geometrie in dat CRS opnemen in `place`, met de asvolgorde van dat CRS. De server **MOET** het CRS van `place` aangeven met `coordRefSys` volgens JSON-FG en met `Content-Crs`, ook als het standaard-CRS is gebruikt.
 
 ## CRS
 
@@ -358,14 +372,23 @@ Het endpoint `/v4/geo/measurementobjects` ondersteunt ten minste de volgende que
 
 | Parameter     | Type    | Betekenis                                                     |
 |---------------|---------|---------------------------------------------------------------|
-| `bbox`        | string  | Bounding box in het gebruikte CRS, als `minx,miny,maxx,maxy`. |
+| `bbox`        | string  | Bounding box in het effectieve CRS, als `minx,miny,maxx,maxy`. |
 | `featureType` | string  | Filter op feature type uit de actieve feature type-definitie. |
 | `limit`       | integer | Maximum aantal features in de response.                       |
+
+Voor `bbox` **MOET** de server het CRS uit `Accept-Crs` gebruiken als die header is meegestuurd. Zonder die header geldt ETRS89 (`EPSG:4258`) voor JSON-FG en CRS84 voor expliciet gevraagde GeoJSON. In `bbox` staan x en y steeds in die volgorde: longitude vóór latitude voor geografische stelsels en easting vóór northing voor de ondersteunde geprojecteerde stelsels.
 
 Voorbeeld:
 
 ```text
 /v4/geo/measurementobjects?bbox=5.0,52.0,5.2,52.2&featureType=Inlaat&limit=100
+```
+
+Voor dezelfde soort selectie met een bounding box in RD-meters:
+
+```http
+GET /v4/geo/measurementobjects?bbox=189000,473000,191000,475000&featureType=Inlaat&limit=100 HTTP/1.1
+Accept-Crs: EPSG:28992
 ```
 
 
@@ -380,12 +403,16 @@ Een implementatie **MOET** fouten rapporteren met passende HTTP-statuscodes.
 | Onvoldoende rechten                    |              `403 Forbidden` |
 | Resource niet gevonden                 |              `404 Not Found` |
 | Niet ondersteund responseformaat       |         `406 Not Acceptable` |
+| Ongeldige waarde voor `DD-V4-Request-Semantics` | `400 Bad Request` |
+| Gevraagde definitie-set niet beschikbaar |        `406 Not Acceptable` |
 | Niet ondersteund requestformaat        | `415 Unsupported Media Type` |
 | Rate limit overschreden                |      `429 Too Many Requests` |
 | Interne serverfout                     |  `500 Internal Server Error` |
 | Tijdelijk niet beschikbaar             |    `503 Service Unavailable` |
 
 Foutresponsen **MOETEN** een JSON-body bevatten met een OData-compatible error-object.
+
+Bij een ongeldige waarde voor `DD-V4-Request-Semantics` **MOET** `error.code` de waarde `InvalidSemanticsRequest` hebben. Bij een geldige URL voor een definitie-set die niet beschikbaar is voor de resource **MOET** `error.code` de waarde `UnsupportedSemantics` hebben. In beide gevallen **MOET** de server `DD-V4-Semantics` weglaten.
 
 Voorbeeld:
 
@@ -544,7 +571,7 @@ Wanneer een client de limiet overschrijdt, **MOET** de server reageren met:
     "id": "res-1", 
     "measure": { 
       "value": 1.23, 
-      "unit": "m" 
+      "uom": "m"
     } 
   }, 
   "modifiedOn": "2026-01-01T12:05:00Z" 
@@ -589,9 +616,11 @@ Een Core-conforme implementatie moet minimaal slagen voor de volgende tests:
 | Ongeldige `$filter`    | Ongeldige filters geven `400 Bad Request`.                             |
 | `$top`                 | Paginagrootte wordt toegepast.                                         |
 | `$skiptoken`           | Volgende pagina kan via `@odata.nextLink` worden opgehaald.            |
+| Geo-paginering         | Volgende pagina kan via `links` met `rel: "next"` worden opgehaald. De laatste pagina bevat geen vervolglink. |
 | `$skip`                | Gebruik van `$skip` geeft `400 Bad Request`.                           |
 | Semantiek              | SemanticPropertyBag-properties voldoen aan definitie-set en profielen. |
 | CRS                    | `Accept-Crs` geeft correcte `Content-Crs` of passende fout.            |
+| Geo-bbox en CRS        | Een RD-bbox met `Accept-Crs: EPSG:28992` selecteert in RD. JSON-FG bevat CRS84 in `geometry`, RD in `place` en vermeldt RD in `coordRefSys` en `Content-Crs`. |
 | GeoJSON                | Expliciet gevraagde GeoJSON-response gebruikt CRS84.                   |
 | Foutmodel              | Fouten worden als JSON error-object geretourneerd.                     |
 

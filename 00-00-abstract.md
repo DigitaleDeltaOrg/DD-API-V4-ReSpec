@@ -4,7 +4,7 @@
 De specificatie is nog in ontwikkeling. Tot deze finaal is, zal de specificatie nog kunnen veranderen.
 De principes staan echter vast. 
 
-Specificaties van de onderliggende semantiek (eigenschappen die mogen worden gebruikt in de API)
+Specificaties van de onderliggende semantiek (eigenschappen die *verplicht* zijn of *mogen* worden gebruikt in de API implementatie wanneer de API aangeeft dat die een bepaalde semantiek gebruikt)
 kunnen los van deze (technische) specificatie veranderen. Die informatie is te vinden in de folders /definitions/<domein>/<yyyyMMdd>.
 </aside>
 

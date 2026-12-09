@@ -1,6 +1,6 @@
 // Minimale ReSpec configuratie met localBiblio
 var respecConfig = {
-    specStatus: "cv",        // Werkversie, kan ook "ED", "WD", etc.
+    specStatus: "vv",
     shortName: "dd-api-v4",
     pubDomain: "api",
     title: "Digitale Delta API v4 Specificatie",
@@ -13,10 +13,10 @@ var respecConfig = {
     addSectionLinks: true,
     specType: "Standaard",
     license: "cc-by",
-    publishDate: "2026-11-01T00:00:00.000Z",
-    version: "0.1.0",
-    typeText: "DD API V4 specificatie",
-    statusText: "Werkversie",
+    publishDate: "2026-12-10T00:00:00.000Z",
+    version: "1.0.0",
+    typeText: "DD API V4 (Core) specificatie",
+    statusText: "Definitieve conceptversie",
     language: "nl",
     editors: [
         { name: "Yoerick Lankhof", company: "Informatiehuis Water", companyURL: "https://ihw.nl" },

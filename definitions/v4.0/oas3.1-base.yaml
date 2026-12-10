@@ -857,7 +857,7 @@ components:
           description: CoverageJSON observed property. For a quality range, categories identify the Aquo Kwaliteitsoordeel codes.
         categoryEncoding:
           type: object
-          description: For a quality range, maps each Aquo category ID to its integer code in the range.
+          description: Optional numeric category mapping for CoverageJSON. Omitted for DD quality ranges, which carry Aquo codes directly as strings.
           additionalProperties:
             type: integer
         description:
@@ -893,8 +893,7 @@ components:
         values:
           type: array
           items:
-            type: [number, 'null']
-            format: double
+            type: [number, string, 'null']
         encoding:
           type: string
     GeoMeasurementObject:

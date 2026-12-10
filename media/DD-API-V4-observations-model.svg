@@ -271,7 +271,7 @@
         <path class="header-result" d="M 65 585 H 375 A 10 10 0 0 1 385 595 V 630 H 55 V 595 A 10 10 0 0 1 65 585 Z"/>
         <text class="title" x="75" y="613">Measure</text>
 
-        <text class="text required" x="75" y="660">unit</text>
+        <text class="text required" x="75" y="660">uom</text>
         <text class="text-muted" x="210" y="660">string</text>
 
         <text class="text required" x="75" y="690">value</text>
@@ -295,9 +295,6 @@
 
         <text class="text required" x="75" y="895">code</text>
         <text class="text-muted" x="210" y="895">string</text>
-
-        <text class="text" x="75" y="925">namespace</text>
-        <text class="text-muted" x="210" y="925">string</text>
     </g>
 
     <!-- CoverageJSON -->

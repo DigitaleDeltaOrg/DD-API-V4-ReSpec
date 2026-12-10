@@ -34,8 +34,8 @@ Observation beschrijft de omstandigheden en de resultaten van een observatie.
 | **id**             | Edm.String                                                         | Unieke id van de observatie. Aangepast met casing t.o.v. V3                                                                                         |
 | **resultTime**     | Edm.DateTimeOffset                                                         | Tijdstip waarop het resultaat in de bron beschikbaar kwam, als ISO 8601-datumtijd met UTC-offset. |
 | **type**           | Edm.String                                                         | Beschrijft het type van `result`. Mogelijke waarden zijn: count, measure, truth, category, coverage.                                                |
-| **phenomenonTime** | [Tm_Period](#Tm_Period_Closed)                                     | Periode waarin is gemeten/bemonsterd. Begin- en EndPosition zijn in ISO8601 (met tijdzone) formaat.                                                                |
-| validTime          | [Tm_Period](#Tm_Period_OpenEnd)                                    | Geldigheidsperiode (ISO 8601, met tijdzone) van de data.                                                                                                                     |
+| **phenomenonTime** | [Tm_Period](#Tm_Period_Closed)                                     | Periode waarin is gemeten/bemonsterd. Begin- en EndPosition zijn in ISO8601 met UTC-offset formaat.                                                                |
+| validTime          | [Tm_Period](#Tm_Period_OpenEnd)                                    | Geldigheidsperiode (ISO 8601 met UTC-offset) van de data.                                                                                                                     |
 | **foi**            | [FoI](#FoI)                                                        | Feature of Interest: altijd geolocatie van de observatie. Geeft aan _waar_ gemeten is.                                                              |
 | **parameter**      | [SemanticPropertyBag("parameter")](06-00-semantic-property-bag.md) | Beschrijft de omstandigheden van de observatie: _wat_ en _waarmee_ er gemeten is.                                                                   |
 | metadata           | [SemanticPropertyBag("metadata")](06-00-semantic-property-bag.md)  | Extra informatie over de observatie, ongeklassificeerd, zoals ordernummer.                                                                          |
@@ -157,11 +157,14 @@ Voor DD API V4 worden aan het implementeren van correcte CoverageJSON de volgend
 
 ### Kwaliteitsoordeel per meetwaarde
 
-Als de aanbieder een kwaliteitsoordeel per meetwaarde levert, **MOET** die dit opnemen in een afzonderlijke categorische range. Gebruik in zowel `parameters` als `ranges` de sleutel van de bijbehorende meetrange met het achtervoegsel `_qualityAssessment`. Dit achtervoegsel is gereserveerd voor kwaliteitsranges.
+Als de aanbieder een kwaliteitsoordeel per meetwaarde levert, **MOET** die dit opnemen in een afzonderlijke categorische range. Gebruik in zowel `parameters` als `ranges` de sleutel van de bijbehorende meetrange met het achtervoegsel `_qualityAssessment`.
+Dit achtervoegsel is gereserveerd voor kwaliteitsranges.
 
-De kwaliteitsrange **MOET** dezelfde `axisNames` en `shape` hebben als de meetrange. Elke positie bevat het oordeel voor de meetwaarde op dezelfde positie. `null` betekent dat voor die positie geen kwaliteitsoordeel beschikbaar is. `dataType` is `integer`. De parameter **MOET** de gebruikte categorieën uit de Aquo-domeintabel **Kwaliteitsoordeel** declareren in `observedProperty.categories`, met de Aquo-code als categorie-ID. `categoryEncoding` koppelt elke categorie-ID aan één uniek geheel getal voor gebruik in deze range. Leveranciers vertalen eigen codes naar de Aquo-codelijst voordat zij de reeks publiceren. `parameter/qualityAssessment` blijft het oordeel op het niveau van de observatie.
+De kwaliteitsrange **MOET** dezelfde `axisNames` en `shape` hebben als de meetrange. Elke positie bevat het oordeel voor de meetwaarde op dezelfde positie. `null` betekent dat voor die positie geen kwaliteitsoordeel beschikbaar is. `dataType` **MOET** `"string"` zijn.
+De parameter **MOET** de gebruikte categorieën uit de Aquo-domeintabel **Kwaliteitsoordeel** declareren in `observedProperty.categories`, met de Aquo-code als categorie-ID. Elke waarde in de range die niet `null` is, **MOET** exact overeenkomen met zo’n categorie-ID. Bij deze kwaliteitsparameter **MOET** `categoryEncoding` ontbreken.
+Leveranciers vertalen eigen codes naar de Aquo-codelijst voordat zij de reeks publiceren. `parameter/qualityAssessment` blijft het oordeel op het niveau van de observatie.
 
-Dit fragment toont de koppeling tussen de twee ranges. `VOORBEELD-GOED` en `VOORBEELD-AFGEKEURD` zijn illustratieve categorie-ID’s. Een response gebruikt hiervoor de feitelijke Aquo-codes.
+Dit fragment gebruikt de officiële Aquo-codes `"90"` en `"80"` als categorie-ID’s en als waarden in de kwaliteitsrange. [Aquo-domeintabel Kwaliteitsoordeel](https://www.aquo.nl/index.php/Id-1e17d9e6-4e0e-4f88-8fe5-c71f6a7931db)
 
 ```json
 {
@@ -176,11 +179,10 @@ Dit fragment toont de koppeling tussen de twee ranges. `VOORBEELD-GOED` en `VOOR
       "observedProperty": {
         "label": {"nl": "Kwaliteitsoordeel"},
         "categories": [
-          {"id": "VOORBEELD-GOED", "label": {"nl": "Goed"}},
-          {"id": "VOORBEELD-AFGEKEURD", "label": {"nl": "Afgekeurd"}}
+          {"id": "90", "label": {"nl": "Afwijkende waarde na validatie goedgekeurd"}},
+          {"id": "80", "label": {"nl": "Afgekeurde waarde op basis van trendbreuk"}}
         ]
-      },
-      "categoryEncoding": {"VOORBEELD-GOED": 0, "VOORBEELD-AFGEKEURD": 1}
+      }
     }
   },
   "ranges": {
@@ -189,8 +191,8 @@ Dit fragment toont de koppeling tussen de twee ranges. `VOORBEELD-GOED` en `VOOR
       "axisNames": ["t"], "shape": [3], "values": [1.23, 1.18, 1.19]
     },
     "waterLevel_qualityAssessment": {
-      "type": "NdArray", "dataType": "integer",
-      "axisNames": ["t"], "shape": [3], "values": [0, 1, null]
+      "type": "NdArray", "dataType": "string",
+      "axisNames": ["t"], "shape": [3], "values": ["90", "80", null]
     }
   }
 }

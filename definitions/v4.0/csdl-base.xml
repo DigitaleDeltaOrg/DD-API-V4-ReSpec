@@ -159,7 +159,7 @@
                 <Property Name="dataType" Type="Edm.String"/>
                 <Property Name="axisNames" Type="Collection(Edm.String)"/>
                 <Property Name="shape" Type="Collection(Edm.Int64)"/>
-                <Property Name="values" Type="Collection(Edm.Double)"/>
+                <Property Name="values" Type="Collection(Edm.Untyped)"/>
                 <Property Name="encoding" Type="Edm.String"/>
             </ComplexType>
         </Schema>

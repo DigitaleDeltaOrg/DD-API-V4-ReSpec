@@ -5,6 +5,7 @@ parameter_quantity.requiredWhen.typeNeCategory,requiredWhen,parameter/quantity,,
 parameter_characteristic.requiredWhen.typeEqCategory,requiredWhen,parameter/characteristic,,observation.type eq 'category',Property parameter/characteristic is required when type equal to 'category'.,Eigenschap parameter/characteristic (parameter/typering) is verplicht wanneer type 'category' is.,All
 phenomenonTime_begin.required,required,phenomenonTime/begin,,,Property phenomenonTime/begin is required.,Eigenschap phenomenonTime/begin is verplicht.,All
 phenomenonTime_begin.requires.end,requires,phenomenonTime/begin,phenomenonTime/end,,Property phenomenonTime/end is required when phenomenonTime/begin is present.,Eigenschap phenomenonTime/end is verplicht wanneer phenomenonTime/begin is opgenomen.,All
+modifiedOn.required,required,modifiedOn,,,Property modifiedOn is required.,Eigenschap modifiedOn is verplicht.,All
 resultTime.required,required,resultTime,,,Property resultTime is required.,Eigenschap resultTime is verplicht.,All
 validTime_begin.requires.end,requires,validTime/begin,validTime/end,,Property validTime/end is required when validTime/begin is present.,Eigenschap validTime/end is verplicht wanneer validTime/begin is opgenomen.,All
 metadata.baseUnit.requires.baseValue,requires,metadata/baseUnit,metadata/baseValue,,Property metadata/baseValue is required when metadata/baseUnit is present.,Eigenschap metadata/baseValue is verplicht wanneer metadata/baseUnit is opgenomen.,All

@@ -613,6 +613,8 @@ Een Core-conforme implementatie moet minimaal slagen voor de volgende tests:
 | Geo item               | `/v4/geo/measurementobjects/{id}` retourneert JSON-FG Feature.         |
 | Headers                | Verplichte DD-V4 headers zijn aanwezig.                                |
 | `$filter`              | Geldige filterexpressies worden correct toegepast.                     |
+| `modifiedOn`           | `$filter=modifiedOn ge 2026-11-24T00:00:00Z` selecteert observaties op basis van hun tijdstip van creatie of inhoudelijke wijziging. Bij identieke herlevering blijft dat tijdstip gelijk. |
+| Projectfilter          | `has(metadata/projects, 'OMS-12345') eq true` selecteert observaties met die projectidentificatie wanneer de actieve definitie-set `metadata/projects` bevat. |
 | Ongeldige `$filter`    | Ongeldige filters geven `400 Bad Request`.                             |
 | `$top`                 | Paginagrootte wordt toegepast.                                         |
 | `$skiptoken`           | Volgende pagina kan via `@odata.nextLink` worden opgehaald.            |

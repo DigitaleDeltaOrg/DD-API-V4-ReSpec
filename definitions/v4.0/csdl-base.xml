@@ -141,11 +141,14 @@
             <ComplexType Name="CoverageParameterDefinition">
                 <Property Name="type" Type="Edm.String"/>
                 <Property Name="unit" Type="DigitaleDeltaModels.CoverageUnit"/>
-                <Property Name="observedProperty" Type="Edm.String"/>
+                <Property Name="observedProperty" Type="DigitaleDeltaModels.CoverageObservedProperty"/>
+                <Property Name="categoryEncoding" Type="DigitaleDeltaModels.CoverageCategoryEncoding"/>
                 <Property Name="description" Type="Edm.String"/>
                 <Property Name="flags" Type="Edm.String"/>
             </ComplexType>
             <ComplexType Name="CoverageUnit" OpenType="true"/>
+            <ComplexType Name="CoverageObservedProperty" OpenType="true"/>
+            <ComplexType Name="CoverageCategoryEncoding" OpenType="true"/>
             <!-- Ranges container: open to allow parameter-specific range objects -->
             <ComplexType Name="CoverageRangeContainer" OpenType="true">
                 <!-- Example property; actual range entries appear as dynamic properties -->

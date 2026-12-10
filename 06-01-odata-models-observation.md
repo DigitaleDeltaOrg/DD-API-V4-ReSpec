@@ -32,15 +32,17 @@ Observation beschrijft de omstandigheden en de resultaten van een observatie.
 | Eigenschap         | Type                                                               | Omschrijving                                                                                                                                        |
 |--------------------|--------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------|
 | **id**             | Edm.String                                                         | Unieke id van de observatie. Aangepast met casing t.o.v. V3                                                                                         |
-| **resultTime**     | Edm.String                                                         | Datum en tijd waarop het resultaat beschikbaar is gekomen, in ISO8601 formaat. Het geeft aan wanneer het resultaat is opgenomen in het bronsysteem. |
+| **resultTime**     | Edm.DateTimeOffset                                                         | Tijdstip waarop het resultaat in de bron beschikbaar kwam, als ISO 8601-datumtijd met UTC-offset. |
 | **type**           | Edm.String                                                         | Beschrijft het type van `result`. Mogelijke waarden zijn: count, measure, truth, category, coverage.                                                |
-| **phenomenonTime** | [Tm_Period](#Tm_Period_Closed)                                     | Periode waarin is gemeten/bemonsterd. Begin- en EndPosition zijn in ISO8601 formaat.                                                                |
-| validTime          | [Tm_Period](#Tm_Period_OpenEnd)                                    | Geldigheidsperiode van de data.                                                                                                                     |
+| **phenomenonTime** | [Tm_Period](#Tm_Period_Closed)                                     | Periode waarin is gemeten/bemonsterd. Begin- en EndPosition zijn in ISO8601 (met tijdzone) formaat.                                                                |
+| validTime          | [Tm_Period](#Tm_Period_OpenEnd)                                    | Geldigheidsperiode (ISO 8601, met tijdzone) van de data.                                                                                                                     |
 | **foi**            | [FoI](#FoI)                                                        | Feature of Interest: altijd geolocatie van de observatie. Geeft aan _waar_ gemeten is.                                                              |
 | **parameter**      | [SemanticPropertyBag("parameter")](06-00-semantic-property-bag.md) | Beschrijft de omstandigheden van de observatie: _wat_ en _waarmee_ er gemeten is.                                                                   |
 | metadata           | [SemanticPropertyBag("metadata")](06-00-semantic-property-bag.md)  | Extra informatie over de observatie, ongeklassificeerd, zoals ordernummer.                                                                          |
 | **result**         | [Result](#result)                                                  | Resultaat: de _uitkomst_ van de observatie.                                                                                                         |
-| **modifiedOn**     | Edm.String                                                         | Datum creatie of laatste wijziging in ISO8601 date-time formaat.                                                                                    | 
+| **modifiedOn**     | Edm.DateTimeOffset                                                  | Tijdstip van creatie of van de laatste inhoudelijke wijziging van de aangeboden observatie, als ISO 8601-datumtijd met UTC-offset. |
+
+De server **MOET** `modifiedOn` bij creatie vastleggen en bijwerken zodra de inhoud van de aangeboden observatie verandert. Dat geldt bijvoorbeeld bij een correctie of toevoeging van een meetwaarde, een gewijzigd kwaliteitsoordeel of gewijzigde metadata. Bij een identieke herlevering **MOET** de server de bestaande waarde behouden. Clients kunnen gewijzigde observaties opvragen met `$filter=modifiedOn ge 2026-11-24T00:00:00Z` en opnieuw ontvangen observaties verwerken op basis van `id`. Bij een tijdreeks selecteert dit filter de gewijzigde observatie als geheel.
 
 ## Tm_Period_Closed
 
@@ -151,7 +153,48 @@ Voor DD API V4 worden aan het implementeren van correcte CoverageJSON de volgend
 - Voor sensoren wordt aangeraden om een tijdreeks te hebben met de naam van een Aquo waarnemingssoort.
   Dit zorgt ervoor dat eenvoudig een selectie kan plaatsvinden.
 - phenomenonTime/begin en phenomenonTime/end moeten overeenkomen met het datum-bereik van tenminste één van de tijdreeksen.
-- modifiedOn **moet** overeenkomen met de laatste wijzigingsdatum van de data.
+- Bij een tijdreeks **MOET** `resultTime` het tijdstip zijn waarop het resultaat van de reeks in zijn huidige vorm in de bron beschikbaar kwam. Bij toevoeging of correctie van een waarde geldt het tijdstip waarop de bijgewerkte reeks beschikbaar kwam. De tijdas bevat de meettijdstippen.
+
+### Kwaliteitsoordeel per meetwaarde
+
+Als de aanbieder een kwaliteitsoordeel per meetwaarde levert, **MOET** die dit opnemen in een afzonderlijke categorische range. Gebruik in zowel `parameters` als `ranges` de sleutel van de bijbehorende meetrange met het achtervoegsel `_qualityAssessment`. Dit achtervoegsel is gereserveerd voor kwaliteitsranges.
+
+De kwaliteitsrange **MOET** dezelfde `axisNames` en `shape` hebben als de meetrange. Elke positie bevat het oordeel voor de meetwaarde op dezelfde positie. `null` betekent dat voor die positie geen kwaliteitsoordeel beschikbaar is. `dataType` is `integer`. De parameter **MOET** de gebruikte categorieën uit de Aquo-domeintabel **Kwaliteitsoordeel** declareren in `observedProperty.categories`, met de Aquo-code als categorie-ID. `categoryEncoding` koppelt elke categorie-ID aan één uniek geheel getal voor gebruik in deze range. Leveranciers vertalen eigen codes naar de Aquo-codelijst voordat zij de reeks publiceren. `parameter/qualityAssessment` blijft het oordeel op het niveau van de observatie.
+
+Dit fragment toont de koppeling tussen de twee ranges. `VOORBEELD-GOED` en `VOORBEELD-AFGEKEURD` zijn illustratieve categorie-ID’s. Een response gebruikt hiervoor de feitelijke Aquo-codes.
+
+```json
+{
+  "parameters": {
+    "waterLevel": {
+      "type": "Parameter",
+      "observedProperty": {"label": {"nl": "Grondwaterstand"}},
+      "unit": {"symbol": "m"}
+    },
+    "waterLevel_qualityAssessment": {
+      "type": "Parameter",
+      "observedProperty": {
+        "label": {"nl": "Kwaliteitsoordeel"},
+        "categories": [
+          {"id": "VOORBEELD-GOED", "label": {"nl": "Goed"}},
+          {"id": "VOORBEELD-AFGEKEURD", "label": {"nl": "Afgekeurd"}}
+        ]
+      },
+      "categoryEncoding": {"VOORBEELD-GOED": 0, "VOORBEELD-AFGEKEURD": 1}
+    }
+  },
+  "ranges": {
+    "waterLevel": {
+      "type": "NdArray", "dataType": "float",
+      "axisNames": ["t"], "shape": [3], "values": [1.23, 1.18, 1.19]
+    },
+    "waterLevel_qualityAssessment": {
+      "type": "NdArray", "dataType": "integer",
+      "axisNames": ["t"], "shape": [3], "values": [0, 1, null]
+    }
+  }
+}
+```
 
 ## DD API V4 Observation UML
 

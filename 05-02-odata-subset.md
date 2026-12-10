@@ -58,6 +58,8 @@ Er kan dus bepaald worden of een bepaalde waarde voorkomt in een array.
 
 Voorbeeld: `$filter=has(foi/networks, 'KRW-Monitoring') eq true`
 
+Met `$filter=has(metadata/projects, 'OMS-12345') eq true` selecteert de client observaties die aan het opgegeven project zijn gekoppeld. Voor een ontbrekende of lege collectie retourneert `has` de waarde `false`.
+
 ## Geografische functies
 
 In plaats van de 'standaard' OData geografische functies, zijn er twee nieuwe functies:

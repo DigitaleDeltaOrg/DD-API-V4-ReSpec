@@ -4,6 +4,8 @@ PhenomenonTime/EndPosition,phenomenonTime/end
 ValidTime/BeginPosition,validTime/begin
 ValidTime/EndPosition,validTime/end
 Metadata/ModifiedOn,modifiedOn
+Metadata/Projects,metadata/projects
+Parameter/Capacity,parameter/parameterEquivalent
 Foi/Geography,foi/geometry
 Parameter/LimitSymbol,result/measure/limitSymbol
 Parameter/Sampler,parameter/samplingOrganisation

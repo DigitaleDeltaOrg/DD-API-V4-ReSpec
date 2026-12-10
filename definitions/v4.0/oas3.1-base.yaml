@@ -853,7 +853,13 @@ components:
           type: object
           description: Unit object as defined by CoverageJSON.
         observedProperty:
-          type: string
+          type: object
+          description: CoverageJSON observed property. For a quality range, categories identify the Aquo Kwaliteitsoordeel codes.
+        categoryEncoding:
+          type: object
+          description: Optional numeric category mapping for CoverageJSON. Omitted for DD quality ranges, which carry Aquo codes directly as strings.
+          additionalProperties:
+            type: integer
         description:
           type: string
         flags:
@@ -887,8 +893,7 @@ components:
         values:
           type: array
           items:
-            type: number
-            format: double
+            type: [number, string, 'null']
         encoding:
           type: string
     GeoMeasurementObject:

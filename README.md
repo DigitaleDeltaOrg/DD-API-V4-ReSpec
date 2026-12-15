@@ -12,5 +12,4 @@ Ook verwachtingen en ensembles kunnen worden uitgewisseld.
 
 V4 is momenteel nog work-in-progres en wordt voorlopig in delen opgeleverd.
 
-Optionele onderdelen (Write, CoverageFunctions, PubSub) zullen hun eigen repository krijgen en worden 
-na _deze_ specificatie gepubliceerd.
+[CoverageFunctions](12-00-coverage-functions.md) beschrijft de verplichte tijdselectie, aggregatie en paginering voor implementaties die CoverageJSON-tijdreeksen aanbieden. De optionele onderdelen Write en PubSub krijgen een eigen repository en worden na deze specificatie gepubliceerd.

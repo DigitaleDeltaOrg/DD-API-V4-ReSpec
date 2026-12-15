@@ -7,6 +7,5 @@ De volgende items zijn gepland of worden onderzocht voor de volgende versie van 
 Specificaties (aparte ReSpecs) voor de volgende optionele extensies:
 
 - Write (data-modificatie)
-- CoverageFunctions (aggregatie en paginering voor CoverageJSON)
 - PubSub (publiek-subscriber model voor wijzigingen op data)
 

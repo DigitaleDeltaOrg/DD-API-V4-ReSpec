@@ -67,7 +67,13 @@ paths:
         - FeatureOfInterest
         - Parameter
       summary: Get entities from observations
-      description: Get the observation data of the Digitale Delta API.
+      description: |
+        Get the observation data of the Digitale Delta API. The CoverageFunctions
+        parameters apply to CoverageJSON time series within the returned observations.
+        Implementations offering CoverageJSON time series must support these parameters
+        and advertise CoverageFunctions. Clients can request raw values without aggregation.
+        OData next links paginate observations. A next link within a CoverageJSON
+        object paginates time positions or aggregation intervals in that time series.
       operationId: observations.Observation.ListObservation
       # {security./v4/odata/observation}
       parameters:
@@ -79,6 +85,15 @@ paths:
         - $ref: '#/components/parameters/prefer-header'
         - $ref: '#/components/parameters/accept-crs-header'
         - $ref: '#/components/parameters/request-semantics-header'
+        - $ref: '#/components/parameters/coverage-slice-begin'
+        - $ref: '#/components/parameters/coverage-slice-end'
+        - $ref: '#/components/parameters/coverage-aggregation-function'
+        - $ref: '#/components/parameters/coverage-aggregation-duration'
+        - $ref: '#/components/parameters/coverage-include-count'
+        - $ref: '#/components/parameters/coverage-select-ranges'
+        - $ref: '#/components/parameters/coverage-select-axes'
+        - $ref: '#/components/parameters/coverage-limit'
+        - $ref: '#/components/parameters/coverage-offset'
       responses:
         '200':
           $ref: '#/components/responses/DigitaleDelta.ObservationCollectionResponse'
@@ -767,6 +782,24 @@ components:
           type: string
         profile:
           type: string
+        coverages:
+          type: array
+          description: Empty array for an empty CoverageFunctions page returned as a CoverageCollection.
+          items:
+            $ref: '#/components/schemas/DigitaleDelta.CoverageJSON'
+        links:
+          type: array
+          description: With CoverageFunctions, contains a next link when more time positions are available within this coverage.
+          items:
+            type: object
+            required: [rel, href]
+            properties:
+              rel:
+                type: string
+                examples: [next]
+              href:
+                type: string
+                format: uri-reference
 
     DigitaleDelta.CoverageDomain:
       title: CoverageDomain
@@ -1276,6 +1309,111 @@ components:
         type: string
         format: uri
         pattern: '^[Hh][Tt][Tt][Pp][Ss]?://'
+
+    coverage-slice-begin:
+      name: slicebegin
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Inclusive lower time bound with a UTC offset. Must precede sliceend when both are supplied.
+      schema:
+        type: string
+        format: date-time
+
+    coverage-slice-end:
+      name: sliceend
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Exclusive upper time bound with a UTC offset.
+      schema:
+        type: string
+        format: date-time
+
+    coverage-aggregation-function:
+      name: aggregationfunction
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: |
+        Aggregate each numeric range per time interval. Requires aggregationduration.
+        All seven functions are required for implementations offering CoverageJSON
+        time series. Mean is the unweighted arithmetic mean. Median is the middle
+        value after sorting, or the mean of the two middle values for even counts.
+        Min and max return
+        the extrema, sum adds the values and count counts the included values.
+        Stddev returns the population standard deviation (divisor N). A single
+        included value yields zero.
+        Missing or quality-excluded values are skipped. An interval with time
+        positions but no included values yields null, or zero for count.
+      schema:
+        type: string
+        enum: [mean, median, min, max, sum, stddev, count]
+
+    coverage-aggregation-duration:
+      name: aggregationduration
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Positive fixed-length ISO 8601 duration, excluding calendar months and years. Requires aggregationfunction.
+      schema:
+        type: string
+        format: duration
+        examples: [PT1H, P1D]
+
+    coverage-include-count:
+      name: includecount
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Include a parallel integer range with the number of values contributing to each aggregate. Requires aggregation when true.
+      schema:
+        type: boolean
+        default: false
+
+    coverage-select-ranges:
+      name: selectranges
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Comma-separated range keys to retain along with their parameter definitions. Aggregated results omit quality and other non-numeric ranges.
+      style: form
+      explode: false
+      schema:
+        type: array
+        minItems: 1
+        items:
+          type: string
+          minLength: 1
+
+    coverage-select-axes:
+      name: selectaxes
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Comma-separated axis keys to retain, including t. A non-temporal axis may be omitted only if it has one position and the resulting domain remains valid CoverageJSON.
+      style: form
+      explode: false
+      schema:
+        type: array
+        minItems: 1
+        contains:
+          const: t
+        items:
+          type: string
+          minLength: 1
+
+    coverage-limit:
+      name: limit
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Maximum number of time positions or aggregation intervals in each CoverageJSON page. Implementations publish any configured default and maximum in this parameter schema. A request exceeding the published maximum returns 400 Bad Request.
+      schema:
+        type: integer
+        minimum: 1
+
+    coverage-offset:
+      name: offset
+      in: query
+      x-dd-capability: CoverageFunctions
+      description: Number of time positions or aggregation intervals to skip after slicing and any aggregation.
+      schema:
+        type: integer
+        minimum: 0
+        default: 0
 
   headers:
     DD-V4-Manifest:

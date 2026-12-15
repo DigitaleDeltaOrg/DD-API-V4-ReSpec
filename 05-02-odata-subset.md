@@ -50,6 +50,8 @@ Dit zorgt er echter voor dat de data consistent is: er worden geen resultaten ov
 `$top` bepaalt het maximum aantal OData entiteiten (zoals Observations) in de `value` array van de response.
 Bij een tijdreeks (CoverageJSON) telt de gehele tijdreeks als één enkel item, ongeacht het aantal meetwaarden daarin.
 
+[CoverageFunctions](#coveragefunctions) beschrijft de verplichte opties voor selectie, aggregatie en paginering bij implementaties die CoverageJSON-tijdreeksen aanbieden.
+
 ## Extra functies
 
 Sommige eigenschappen in de response kunnen een Collection terug geven, een array dus.

@@ -153,6 +153,7 @@ Voor DD API V4 worden aan het implementeren van correcte CoverageJSON de volgend
 - Voor sensoren wordt aangeraden om een tijdreeks te hebben met de naam van een Aquo waarnemingssoort.
   Dit zorgt ervoor dat eenvoudig een selectie kan plaatsvinden.
 - phenomenonTime/begin en phenomenonTime/end moeten overeenkomen met het datum-bereik van tenminste één van de tijdreeksen.
+- Bij een selectie, aggregatie of pagina volgens [CoverageFunctions](#coveragefunctions) verwijst `phenomenonTime` naar de oorspronkelijke reeks. De teruggegeven tijdposities staan op de tijdas.
 - Bij een tijdreeks **MOET** `resultTime` het tijdstip zijn waarop het resultaat van de reeks in zijn huidige vorm in de bron beschikbaar kwam. Bij toevoeging of correctie van een waarde geldt het tijdstip waarop de bijgewerkte reeks beschikbaar kwam. De tijdas bevat de meettijdstippen.
 
 ### Kwaliteitsoordeel per meetwaarde

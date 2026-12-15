@@ -1,0 +1,223 @@
+{
+	"$schema": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/v4.0/manifest-schema.json",
+	"apiVersion": "4.0.0",
+	"title": "Landelijk aanbod waterkwaliteit en ecologie",
+	"description": "Fictief voorbeeld van één aanbieder die metingen en waarnemingen uit meerdere bronsystemen ontsluit.",
+	"provider": {
+		"name": "Landelijke Waterdienst"
+	},
+	"baseUrl": "https://waterdienst.example.org/v4",
+	"authentication": [
+		"none"
+	],
+	"dataService": {
+		"title": "Landelijk aanbod waterkwaliteit en ecologie",
+		"endpointUrl": "https://waterdienst.example.org/v4",
+		"endpointDescription": "https://waterdienst.example.org/v4/openapi.json",
+		"servesDataOfferings": [
+			"waterkwaliteit-tijdreeksen",
+			"kleinbiologie",
+			"vogels-zeezoogdieren",
+			"visdata"
+		]
+	},
+	"dataOfferings": [
+		{
+			"id": "waterkwaliteit-tijdreeksen",
+			"title": "Fysisch-chemische tijdreeksen",
+			"description": "Fysisch-chemische metingen uit het landelijke meetarchief, waaronder sensortijdreeksen.",
+			"publisher": {
+				"name": "Landelijke Waterdienst"
+			},
+			"creator": {
+				"name": "Landelijke Waterdienst"
+			},
+			"accessRights": "public",
+			"profiles": [
+				"WaterQuality",
+				"TimeSeries",
+				"Observations"
+			],
+			"resultTypes": [
+				"measure",
+				"coverage"
+			],
+			"capabilities": [
+				"CoverageFunctions"
+			],
+			"semantics": [
+				{
+					"url": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101",
+					"default": true,
+					"csdlUrl": "https://waterdienst.example.org/v4/odata/$metadata",
+					"openApiUrl": "https://waterdienst.example.org/v4/openapi.json"
+				}
+			],
+			"endpoints": [
+				{
+					"name": "Observaties",
+					"url": "https://waterdienst.example.org/v4/odata/observations?%24filter=parameter%2FdataOwner+eq+%27WATERDIENST%27",
+					"mediaTypes": [
+						"application/json"
+					]
+				}
+			],
+			"temporalCoverage": {
+				"start": "2000-01-01T00:00:00Z"
+			},
+			"spatialCoverage": {
+				"bbox": [
+					3.3,
+					50.7,
+					7.3,
+					53.6
+				],
+				"crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+			}
+		},
+		{
+			"id": "kleinbiologie",
+			"title": "Klein-biologische waarnemingen",
+			"description": "Klein-biologische waarnemingen uit een extern ecologisch registratiesysteem.",
+			"publisher": {
+				"name": "Landelijke Waterdienst"
+			},
+			"creator": {
+				"name": "Centrum Aquatische Ecologie"
+			},
+			"accessRights": "public",
+			"profiles": [
+				"Ecology",
+				"Observations"
+			],
+			"resultTypes": [
+				"measure"
+			],
+			"semantics": [
+				{
+					"url": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101",
+					"default": true,
+					"csdlUrl": "https://waterdienst.example.org/v4/odata/$metadata",
+					"openApiUrl": "https://waterdienst.example.org/v4/openapi.json"
+				}
+			],
+			"endpoints": [
+				{
+					"name": "Observaties",
+					"url": "https://waterdienst.example.org/v4/odata/observations?%24filter=parameter%2FdataOwner+eq+%27AQUATISCHE-ECOLOGIE%27",
+					"mediaTypes": [
+						"application/json"
+					]
+				}
+			],
+			"temporalCoverage": {
+				"start": "2008-01-01T00:00:00Z"
+			},
+			"spatialCoverage": {
+				"bbox": [
+					3.3,
+					50.7,
+					7.3,
+					53.6
+				],
+				"crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+			}
+		},
+		{
+			"id": "vogels-zeezoogdieren",
+			"title": "Vogelwaarnemingen en zeezoogdiertellingen",
+			"description": "Vogelwaarnemingen en tellingen van zeezoogdieren uit een extern waarnemingsregister.",
+			"publisher": {
+				"name": "Landelijke Waterdienst"
+			},
+			"creator": {
+				"name": "Waarnemingsnetwerk Kustfauna"
+			},
+			"accessRights": "public",
+			"profiles": [
+				"Ecology",
+				"Observations"
+			],
+			"resultTypes": [
+				"measure"
+			],
+			"semantics": [
+				{
+					"url": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101",
+					"default": true,
+					"csdlUrl": "https://waterdienst.example.org/v4/odata/$metadata",
+					"openApiUrl": "https://waterdienst.example.org/v4/openapi.json"
+				}
+			],
+			"endpoints": [
+				{
+					"name": "Observaties",
+					"url": "https://waterdienst.example.org/v4/odata/observations?%24filter=parameter%2FdataOwner+eq+%27KUSTFAUNA%27",
+					"mediaTypes": [
+						"application/json"
+					]
+				}
+			],
+			"temporalCoverage": {
+				"start": "2012-01-01T00:00:00Z"
+			},
+			"spatialCoverage": {
+				"bbox": [
+					2.5,
+					51,
+					7.3,
+					55.8
+				],
+				"crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+			}
+		},
+		{
+			"id": "visdata",
+			"title": "Viswaarnemingen",
+			"description": "Viswaarnemingen uit het meetarchief van een marien onderzoeksinstituut.",
+			"publisher": {
+				"name": "Landelijke Waterdienst"
+			},
+			"creator": {
+				"name": "Instituut voor Marien Onderzoek"
+			},
+			"accessRights": "public",
+			"profiles": [
+				"Ecology",
+				"Observations"
+			],
+			"resultTypes": [
+				"measure"
+			],
+			"semantics": [
+				{
+					"url": "https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101",
+					"default": true,
+					"csdlUrl": "https://waterdienst.example.org/v4/odata/$metadata",
+					"openApiUrl": "https://waterdienst.example.org/v4/openapi.json"
+				}
+			],
+			"endpoints": [
+				{
+					"name": "Observaties",
+					"url": "https://waterdienst.example.org/v4/odata/observations?%24filter=parameter%2FdataOwner+eq+%27MARIEN-ONDERZOEK%27",
+					"mediaTypes": [
+						"application/json"
+					]
+				}
+			],
+			"temporalCoverage": {
+				"start": "1998-01-01T00:00:00Z"
+			},
+			"spatialCoverage": {
+				"bbox": [
+					2.5,
+					51,
+					7.3,
+					55.8
+				],
+				"crs": "http://www.opengis.net/def/crs/OGC/1.3/CRS84"
+			}
+		}
+	]
+}

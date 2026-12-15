@@ -104,6 +104,12 @@
                 <Property Name="ranges" Type="DigitaleDeltaModels.CoverageRangeContainer"/>
                 <Property Name="nodata" Type="Edm.String"/>
                 <Property Name="profile" Type="Edm.String"/>
+                <Property Name="coverages" Type="Collection(DigitaleDeltaModels.CoverageJSON)"/>
+                <Property Name="links" Type="Collection(DigitaleDeltaModels.CoverageLink)"/>
+            </ComplexType>
+            <ComplexType Name="CoverageLink">
+                <Property Name="rel" Type="Edm.String" Nullable="false"/>
+                <Property Name="href" Type="Edm.String" Nullable="false"/>
             </ComplexType>
             <!-- Domain description: axes can be dynamic (named axes) -->
             <ComplexType Name="CoverageDomain" OpenType="true">

@@ -10,7 +10,7 @@
 		"title",
 		"provider",
 		"baseUrl",
-		"datasets"
+		"dataOfferings"
 	],
 	"properties": {
 		"apiVersion": {
@@ -45,20 +45,8 @@
 			"description": "Licentie waaronder de data of metadata beschikbaar is."
 		},
 		"authentication": {
-			"type": "array",
-			"description": "Ondersteunde authenticatiemethoden. Als none aanwezig is, is ten minste een deel van de API zonder authenticatie toegankelijk.",
-			"minItems": 1,
-			"items": {
-				"type": "string",
-				"enum": [
-					"none",
-					"mtls",
-					"apiKey",
-					"oauth2",
-					"openIdConnect"
-				]
-			},
-			"uniqueItems": true
+			"$ref": "#/$defs/authentication",
+			"description": "Ondersteunde authenticatiemethoden voor de service."
 		},
 		"language": {
 			"type": "array",
@@ -90,12 +78,12 @@
 		"dataService": {
 			"$ref": "#/$defs/dataService"
 		},
-		"datasets": {
+		"dataOfferings": {
 			"type": "array",
-			"description": "Data-aanbiedingen die via deze API beschikbaar zijn.",
+			"description": "Logische data-aanbiedingen die via deze API beschikbaar zijn. Aanbiedingen kunnen endpoints en gegevensopslag delen.",
 			"minItems": 1,
 			"items": {
-				"$ref": "#/$defs/dataset"
+				"$ref": "#/$defs/dataOffering"
 			}
 		},
 		"$schema": {
@@ -176,7 +164,7 @@
 					"format": "uri",
 					"description": "URL naar OpenAPI, CSDL of andere machinaal leesbare endpointbeschrijving."
 				},
-				"servesDataset": {
+				"servesDataOfferings": {
 					"type": "array",
 					"items": {
 						"type": "string"
@@ -184,7 +172,7 @@
 				}
 			}
 		},
-		"dataset": {
+		"dataOffering": {
 			"type": "object",
 			"additionalProperties": false,
 			"required": [
@@ -332,11 +320,57 @@
 					"items": {
 						"$ref": "#/$defs/distribution"
 					}
+				},
+				"authentication": {
+					"$ref": "#/$defs/authentication",
+					"description": "Authenticatiemethoden voor deze data-aanbieding. Bij afwezigheid geldt de instelling van de service."
+				},
+				"accessRequestUrl": {
+					"type": "string",
+					"format": "uri",
+					"pattern": "^https://",
+					"description": "HTTPS-URL waar een afnemer toegang tot deze data-aanbieding kan aanvragen."
 				}
-			}
+			},
+			"allOf": [
+				{
+					"if": {
+						"required": [
+							"accessRights"
+						],
+						"properties": {
+							"accessRights": {
+								"const": "restricted"
+							}
+						}
+					},
+					"then": {
+						"anyOf": [
+							{
+								"required": [
+									"accessRequestUrl"
+								]
+							},
+							{
+								"required": [
+									"contactPoint"
+								],
+								"properties": {
+									"contactPoint": {
+										"required": [
+											"email"
+										]
+									}
+								}
+							}
+						]
+					}
+				}
+			]
 		},
 		"temporalCoverage": {
 			"type": "object",
+			"description": "Periode waarop de gegevens in de data-aanbieding betrekking hebben, ongeacht het resultaatformaat.",
 			"additionalProperties": false,
 			"properties": {
 				"start": {
@@ -472,6 +506,22 @@
 					"description": "URL van de OpenAPI-beschrijving voor deze set."
 				}
 			}
+		},
+		"authentication": {
+			"type": "array",
+			"description": "Ondersteunde authenticatiemethoden. Als none aanwezig is, is ten minste een deel van de API zonder authenticatie toegankelijk.",
+			"minItems": 1,
+			"items": {
+				"type": "string",
+				"enum": [
+					"none",
+					"mtls",
+					"apiKey",
+					"oauth2",
+					"openIdConnect"
+				]
+			},
+			"uniqueItems": true
 		}
 	}
 }

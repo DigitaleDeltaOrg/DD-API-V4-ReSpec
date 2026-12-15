@@ -14,9 +14,14 @@ Het manifest is bedoeld voor clients, catalogi, validatietools en generatoren di
 - welke temporele en ruimtelijke dekking van toepassing is;
 - welke toegangsvoorwaarden, licenties en contactgegevens van toepassing zijn.
 
-Een template voor het manifest is beschikbaar in deze specificatie onder [`/definitions/v4.0/manifest.json`](/definitions/v4.0/manifest.json).
+Er zijn twee manifestvoorbeelden met fictieve organisaties, URL’s, toegangsvoorwaarden en perioden.
 
-Het manifest **MOET** voldoen aan het [manifest-schema](/definitions/v4.0/manifest-schema.json). De array `datasets` bevat de data-aanbiedingen. De waarde van `apiVersion` komt overeen met `info.version` in de OpenAPI-beschrijving van de aangeboden API-versie. `openapi` geeft de versie van het OpenAPI-formaat aan en `edmx:Edmx/@Version` de versie van OData CSDL.
+- [Eén platform voor meerdere waterbeheerders](/definitions/v4.0/manifest.json). Drie waterbeheerders bieden elk een eigen combinatie van biologische en fysisch-chemische gegevens aan. De afnemer ziet per data-aanbieding voor welke periode gegevens beschikbaar zijn en bij wie hij toegang kan aanvragen via `contactPoint`.
+- [Eén aanbieder met meerdere bronnen](/definitions/v4.0/manifest-multiple-sources.json). Een landelijke dienst ontsluit fysisch-chemische metingen, klein-biologische waarnemingen, vogelwaarnemingen en zeezoogdiertellingen, en visdata. De dienst staat als `publisher` bij elk aanbod. `creator` geeft aan wie de gegevens heeft voortgebracht. Het aanbod met CoverageJSON-tijdreeksen vermeldt `CoverageFunctions` in `capabilities`.
+
+Het manifest **MOET** voldoen aan het [manifest-schema](/definitions/v4.0/manifest-schema.json). Elke vermelding in `dataOfferings` beschrijft een logisch deel van het data-aanbod, bijvoorbeeld de gegevens van één waterbeheerder met de bijbehorende periode en toegangsvoorwaarden. Meerdere aanbiedingen kunnen via hetzelfde endpoint en dezelfde gegevensopslag beschikbaar zijn. In de voorbeelden geeft een filter op het gedeelde observatie-endpoint aan welke observaties bij het aanbod horen.
+
+De waarde van `apiVersion` komt overeen met `info.version` in de OpenAPI-beschrijving van de aangeboden API-versie. `openapi` geeft de versie van het OpenAPI-formaat aan en `edmx:Edmx/@Version` de versie van OData CSDL.
 
 Het manifest beschrijft welke data, endpoints en definitie-sets de implementatie aanbiedt. OpenAPI beschrijft het HTTP-contract van die endpoints. CSDL beschrijft het OData-model dat de service via `$metadata` publiceert. De [basisbestanden](/definitions/v4.0/) zijn bedoeld als vertrekpunt voor deze implementatiebeschrijvingen.
 
@@ -56,7 +61,15 @@ Een definitie-set bevat onder andere `semantics.csv`, `profiles.csv`, `rules.csv
 Het manifest definieert de semantiek niet zelf opnieuw, maar verwijst naar de gebruikte definitie-set.
 De definitie-set blijft de normatieve bron voor toegestane semantische eigenschappen, profielen en regels.
 
+## Toegang en authenticatie
+
+`accessRights` geeft per data-aanbieding aan of toegang publiek (`public`) of beperkt (`restricted`) is. Bij beperkte toegang **MOET** de aanbieder het aanvraagpunt vermelden. Gebruik `accessRequestUrl` voor een HTTPS-pagina waar de afnemer toegang kan aanvragen. Als de aanvraag per e-mail verloopt, kan de aanbieder het e-mailadres opnemen in `contactPoint.email`.
+
+`authentication` vermeldt welke authenticatiemethoden voor de API-aanroepen worden ondersteund. De waarde op manifestniveau geldt voor de service. Een vermelding in een data-aanbieding vervangt die waarde voor het betreffende aanbod. `none` geeft aan dat aanroepen zonder authenticatie mogelijk zijn. Raadpleeg het OpenAPI-document voor de technische details, zoals de naam van de API-keyheader of de OAuth2-flow en scopes.
+
 ## Relatie met DCAT-AP-NL en data.overheid.nl
+
+`dataOfferings[].temporalCoverage` beschrijft de periode waarop de gegevens in een data-aanbieding betrekking hebben. Dit geldt voor losse observaties én voor tijdreeksen. Bij een CoverageJSON-tijdreeks staan de tijdstippen van die specifieke reeks op de tijdas van het resultaat.
 
 Het DD API V4 manifest kan metadata bevatten die aansluit op DCAT-AP-NL en publicatie via data.overheid.nl. Het manifest is echter geen vervanging van een formeel DCAT-AP-NL record. Het is een DD API-specifiek discovery document dat voldoende informatie kan bevatten om een DCAT-AP-NL datasetbeschrijving, distributie en dataservice af te leiden.
 

@@ -37,7 +37,7 @@ Een implementatie is DD API V4 Core-conform wanneer ten minste aan de onderstaan
 | OData foi          | De implementatie **MOET** `/v4/odata/foi` aanbieden.                                                     |
 | Geo collectie      | De implementatie **MOET** `/v4/geo/measurementobjects` aanbieden.                                        |
 | Geo item           | De implementatie **MOET** `/v4/geo/measurementobjects/{id}` aanbieden.                                   |
-| Semantiek          | Een response waarvoor een definitie-set is gebruikt **MOET** naar die set verwijzen.                      |
+| Semantiek          | Een response waarvoor een definitie-set is gebruikt **MOET** naar die set verwijzen.                     |
 | Result types       | De implementatie **MOET** aangeven welke result types worden ondersteund.                                |
 | Profielen          | De implementatie **MOET** aangeven welke profielen worden ondersteund.                                   |
 | Paginering         | Collectie-endpoints **MOETEN** paginering ondersteunen.                                                  |
@@ -101,7 +101,7 @@ Een implementatie **MOET** de relevante DD API V4 headers meesturen zodat client
 | `DD-V4-Semantics`     | Conditioneel | Dataset / response           | `https://digitaledeltaorg.github.io/DD-API-V4-ReSpec/definitions/water/20261101` | Verwijst naar de gebruikte definitie-set als een set is gebruikt. |
 | `DD-V4-ResultTypes`   |           Ja | Dataset / response           | `measure,coverage`                                                               | Geeft ondersteunde result types aan.               |
 | `DD-V4-Profiles`      |           Ja | Dataset / response           | `TimeSeries,WaterQuantity`                                                       | Geeft ondersteunde profielen aan.                  |
-| `DD-V4-Capabilities`  |          Nee | Service / dataset / response | `CoverageFunctions,Write`                                                        | Geeft optionele modules of functionaliteiten aan.  |
+| `DD-V4-Capabilities`  | Conditioneel | Service / dataset / response | `CoverageFunctions,Write`                                                        | Vermeldt `CoverageFunctions` bij aanbod van CoverageJSON-tijdreeksen. |
 | `Content-Crs`         | Conditioneel | Ruimtelijke response         | `EPSG:4258`                                                                      | Geeft het gebruikte CRS aan. Bij JSON-FG geldt dit voor `place`. |
 | `RateLimit-Limit`     | Conditioneel | Response                     | `1000`                                                                           | Maximum aantal requests in de rate-limitperiode.   |
 | `RateLimit-Remaining` | Conditioneel | Response                     | `998`                                                                            | Resterend aantal requests in de rate-limitperiode. |
@@ -124,6 +124,8 @@ De toegestane Core result types zijn:
 | `coverage` | CoverageJSON-resultaat, bijvoorbeeld tijdreeks, verwachting, ensemble of grid. |
 
 Een implementatie **MOET** met de header `DD-V4-ResultTypes` aangeven welke result types worden ondersteund.
+
+Een implementatie die CoverageJSON-tijdreeksen aanbiedt **MOET** voldoen aan [CoverageFunctions](#coveragefunctions), inclusief alle zeven aggregatiefuncties.
 
 Voorbeeld:
 
